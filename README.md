@@ -6,6 +6,12 @@ A full-stack neo-noir murder mystery detective game built with **React + Vite**,
 
 Nikhil, the college fest's independent accounts coordinator, died backstage before the final performance after flagging discrepancies in ticket revenue. Search four locations, cross-reference suspect alibis against linked evidence, interrogate suspects, flag leads, take notes, and submit your accusation before running out of attempts.
 
+## Demo Video
+
+[![Watch the Case Files Demo](docs/screenshots/landing.jpg)](https://drive.google.com/file/d/1MezY2l6oNGhTmdKES65DMYMxoXkq_xnQ/view?usp=drivesdk)
+
+[Watch full walkthrough video (`case-files project video.mp4`)](https://drive.google.com/file/d/1MezY2l6oNGhTmdKES65DMYMxoXkq_xnQ/view?usp=drivesdk)
+
 ## Screenshots
 
 | Landing Page | Suspect Files | Suspect Dossier |
