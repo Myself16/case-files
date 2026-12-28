@@ -1,28 +1,36 @@
+require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
+const { Pool } = require("pg");
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 
+const db = new Pool({
+  host: "localhost",
+  port: 5432,
+  user: "postgres",
+  password: process.env.DB_PASSWORD,
+  database: "case_files",
+});
+
 app.get("/", (req, res) => {
   res.json({ message: "Case Files API is running" });
 });
 
-const suspects = [
-  { id: 1, name: "Riya", role: "Event head", alibi: "Was backstage checking the mics" },
-  { id: 2, name: "Arjun", role: "Lead singer", alibi: "Was rehearsing alone" },
-  { id: 3, name: "Meera", role: "Treasurer", alibi: "Was counting ticket money" },
-];
-
-app.get("/suspects", (req, res) => {
-  res.json(suspects);
+app.get("/suspects", async (req, res) => {
+  const result = await db.query("SELECT * FROM suspects ORDER BY id");
+  res.json(result.rows);
 });
 
-app.get("/suspects/:id", (req, res) => {
-  const suspect = suspects.find((s) => s.id === Number(req.params.id));
-  if (!suspect) return res.status(404).json({ error: "Suspect not found" });
-  res.json(suspect);
+app.get("/suspects/:id", async (req, res) => {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id)) return res.status(400).json({ error: "Invalid id" });
+
+  const result = await db.query("SELECT * FROM suspects WHERE id = $1", [id]);
+  if (result.rows.length === 0) return res.status(404).json({ error: "Suspect not found" });
+  res.json(result.rows[0]);
 });
 
 app.listen(5000, () => console.log("Server running on port 5000"));
