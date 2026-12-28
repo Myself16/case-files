@@ -12,6 +12,7 @@ async function setup() {
 
   const db = new Client({ ...config, database: "case_files" });
   await db.connect();
+
   await db.query(`CREATE TABLE IF NOT EXISTS suspects (
     id SERIAL PRIMARY KEY,
     name VARCHAR(50) NOT NULL,
@@ -28,6 +29,21 @@ async function setup() {
       ('Kabir', 'Photographer', 'Was taking photos at the food stalls'),
       ('Sana', 'Anchor', 'Was practising her script in the green room')`);
   }
+
+  await db.query(`CREATE TABLE IF NOT EXISTS clues (
+    id SERIAL PRIMARY KEY,
+    room VARCHAR(50) NOT NULL,
+    description VARCHAR(255) NOT NULL
+  )`);
+
+  const clueCount = await db.query("SELECT COUNT(*) FROM clues");
+  if (clueCount.rows[0].count === "0") {
+    await db.query(`INSERT INTO clues (room, description) VALUES
+      ('Green room', 'A torn script with a threat written on the back'),
+      ('Backstage', 'A cut microphone cable'),
+      ('Ticket counter', 'A cash box with money missing')`);
+  }
+
   await db.end();
   console.log("Database ready");
 }

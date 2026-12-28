@@ -32,5 +32,9 @@ app.get("/suspects/:id", async (req, res) => {
   if (result.rows.length === 0) return res.status(404).json({ error: "Suspect not found" });
   res.json(result.rows[0]);
 });
+app.get("/rooms/:room/clues", async (req, res) => {
+  const result = await db.query("SELECT * FROM clues WHERE room = $1 ORDER BY id", [req.params.room]);
+  res.json(result.rows);
+});
 
 app.listen(5000, () => console.log("Server running on port 5000"));
