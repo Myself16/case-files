@@ -36,5 +36,25 @@ app.get("/rooms/:room/clues", async (req, res) => {
   const result = await db.query("SELECT * FROM clues WHERE room = $1 ORDER BY id", [req.params.room]);
   res.json(result.rows);
 });
+const KILLER_ID = 3;
+
+let guessesLeft = 3;
+let solved = false;
+
+app.post("/accuse", (req, res) => {
+  if (solved || guessesLeft === 0) {
+    return res.status(400).json({ message: "This case is closed." });
+  }
+
+  const { suspectId } = req.body || {};
+  if (suspectId === KILLER_ID) {
+    solved = true;
+    return res.json({ correct: true, message: "Case solved!" });
+  }
+
+  guessesLeft--;
+  const message = guessesLeft === 0 ? "The killer escaped!" : "Wrong suspect.";
+  res.json({ correct: false, guessesLeft, message });
+});
 
 app.listen(5000, () => console.log("Server running on port 5000"));
